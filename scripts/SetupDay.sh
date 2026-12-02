@@ -1,25 +1,56 @@
 #!/bin/bash
 
-# Pass in the day number - it will find the cpp file, compile it, run it and pass in the input file. You can also pass in an optional second input to use a different input file
-echo This script compiles the cpp file and passes in the input file. Provide alternative input file as optional second input
+# sets up the main folder
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 
-dayNumber="Day$1"
-echo Compiling $dayNumber 
+cd $SCRIPT_DIR
+cd ..
 
-folderName=$dayNumber
-cppFileName=$dayNumber.cpp
-outFileName=$dayNumber.out
-g++ --std=c++20 $folderName/$cppFileName "fileRead.cpp" -o $folderName/$outFileName
-echo Done compiling
+configFile='aoc.cfg'
+source $configFile
 
-echo Running $dayNumber
-if [ -n "$2" ]
-then
-inFileName="$2"
-else
-inFileName=$dayNumber.in
+secretFile=$secrets_file
+source $secretFile
+
+cd $source_directory_relative
+
+if [ ! -n "$1" ]; then
+    echo "Invalid day number provided"
+    exit 1
 fi
-echo Using input file $inFileName
-./$folderName/$outFileName ./$folderName/$inFileName
+
+dayNumber=$1
+dayString="Day$dayNumber"
+echo Setting up $dayString
+
+folderName=$dayString
+if [ ! -e $folderName ]; then
+    mkdir $folderName
+fi
+
+if [[ $curr_language -eq "go" ]]; then
+    outFileName=$folderName/$dayString.go
+    if [ ! -e $outFileName ]; then
+        cp aocCommon/$go_sub_folder_name/$go_day_template_name $folderName/$dayString.go
+    fi
+elif [[ $curr_language -eq "cpp" ]]; then
+    outFileName=$folderName/$dayString.cpp
+    if [ ! -e $outFileName ]; then
+        cp aocCommon/$cpp_sub_folder_name/$cpp_day_template_name $folderName/$dayString.cpp
+    fi
+else
+    echo "$language is not supported for day setup"
+fi
+
+inFileName=$folderName/$dayString.in
+if [ ! -e $inFileName ]; then
+    touch $inFileName
+fi
+
+sessionId=$sessionId
+dayInputUrl=https://adventofcode.com/2026/day/$dayNumber/input
+
+(curl -X GET $dayInputUrl -H "Cookie: session=$sessionId") > $inFileName
+truncate -s -1 $inFileName
 
 echo Done
