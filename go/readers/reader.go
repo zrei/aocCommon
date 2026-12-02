@@ -7,7 +7,6 @@ import (
 )
 
 type Reader struct {
-	fileName         string
 	file             *os.File
 	scanner          *bufio.Scanner
 	lines            []string
@@ -20,9 +19,7 @@ func NewReader(filepath string) (*Reader, error) {
 	if filepath == "" {
 		return nil, fmt.Errorf("Filename is empty")
 	}
-	r := &Reader{
-		fileName: filepath,
-	}
+	r := &Reader{}
 
 	file, err := os.Open(filepath)
 	if err != nil {
@@ -36,7 +33,7 @@ func NewReader(filepath string) (*Reader, error) {
 	return r, nil
 }
 
-func (r *Reader) ReadLine() (string, bool) {
+func (r *Reader) ReadNextLine() (string, bool) {
 	if r.reachedEndOfFile {
 		return r.readFromBuffer()
 	} else {
@@ -65,4 +62,21 @@ func (r *Reader) readFromFile() (string, bool) {
 	r.lines = append(r.lines, text)
 	r.linesLen++
 	return text, true
+}
+
+func (r *Reader) readToCompletion() {
+	for true {
+		_, ok := r.readFromFile()
+		if !ok {
+			break
+		}
+	}
+}
+
+func (r *Reader) GetAllLines() []string {
+	if !r.reachedEndOfFile {
+		r.readToCompletion()
+	}
+
+	return r.lines
 }
