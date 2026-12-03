@@ -53,7 +53,7 @@ sessionId=$sessionId
 dayInputUrl=https://adventofcode.com/2026/day/$dayNumber/input
 
 readmeFileName=$folderName/README.md
-if [[ ! -e $readmeFileName ]]; then
+if [ ! -e $readmeFileName ]; then
     touch $readmeFileName
 fi
 
