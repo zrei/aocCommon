@@ -9,6 +9,11 @@ cd ..
 configFile='aoc.cfg'
 source $configFile
 
+secrets_file=$secrets_file_name.cfg
+if [ ! -e secrets_file ]; then
+    cp $secrets_file_name.md $secrets_file
+fi
+
 cd $source_directory_relative
 
 if [[ $curr_language -eq "go" ]]; then

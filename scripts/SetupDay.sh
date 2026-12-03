@@ -9,7 +9,7 @@ cd ..
 configFile='aoc.cfg'
 source $configFile
 
-secretFile=$secrets_file
+secretFile=$secrets_file_name.cfg
 source $secretFile
 
 cd $source_directory_relative
@@ -32,6 +32,8 @@ if [[ $curr_language -eq "go" ]]; then
     outFileName=$folderName/$dayString.go
     if [ ! -e $outFileName ]; then
         cp aocCommon/$go_sub_folder_name/$go_day_template_name $folderName/$dayString.go
+        sed -i "s/dayN/day$dayNumber/g" $folderName/$dayString.go
+        sed -i "s/DayN/Day$dayNumber/g" $folderName/$dayString.go
     fi
 elif [[ $curr_language -eq "cpp" ]]; then
     outFileName=$folderName/$dayString.cpp
@@ -49,6 +51,11 @@ fi
 
 sessionId=$sessionId
 dayInputUrl=https://adventofcode.com/2026/day/$dayNumber/input
+
+readmeFileName=$folderName/README.md
+if [[ ! -e $readmeFileName ]]; then
+    touch $readmeFileName
+fi
 
 (curl -X GET $dayInputUrl -H "Cookie: session=$sessionId") > $inFileName
 truncate -s -1 $inFileName

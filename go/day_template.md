@@ -8,10 +8,6 @@ type DayN struct {
 	reader *reader.Reader
 }
 
-const (
-	NUM_IDS = 3
-)
-
 func NewDayN(inputFileName string) *DayN {
 	reader, err := reader.NewReader(inputFileName)
 	if err != nil {
