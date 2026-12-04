@@ -32,8 +32,8 @@ if [[ $curr_language -eq "go" ]]; then
     outFileName=$folderName/$dayString.go
     if [ ! -e $outFileName ]; then
         cp aocCommon/$go_sub_folder_name/$go_day_template_name $folderName/$dayString.go
-        sed -i "s/dayN/day$dayNumber/g" $folderName/$dayString.go
-        sed -i "s/DayN/Day$dayNumber/g" $folderName/$dayString.go
+        sed -i "" "s/dayN/day$dayNumber/g" $folderName/$dayString.go
+        sed -i "" "s/DayN/Day$dayNumber/g" $folderName/$dayString.go
     fi
 elif [[ $curr_language -eq "cpp" ]]; then
     outFileName=$folderName/$dayString.cpp
